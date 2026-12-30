@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "classification": "TOO_LATE",
+  "window": "2026-12-14 21:10:00",
+  "before": 0,
+  "after_stream": 0,
+  "after_backfill": 1
+}

@@ -1,0 +1,12 @@
+{"timestamp": "2026-12-30T10:00:40", "severity": "INFO", "event": "batch_loaded", "source": "vehicles", "batch_id": "vehicles-3322a646e04d", "received": 416, "accepted": 416, "rejected": 0, "duplicate": 0, "late": 0, "amount": 0.0}
+{"timestamp": "2026-12-30T10:00:40", "severity": "INFO", "event": "batch_loaded", "source": "drivers", "batch_id": "drivers-d3c0873dd796", "received": 500, "accepted": 500, "rejected": 0, "duplicate": 0, "late": 0, "amount": 0.0}
+{"timestamp": "2026-12-30T10:00:41", "severity": "INFO", "event": "batch_loaded", "source": "trips", "batch_id": "trips-646b89805b92", "received": 25000, "accepted": 25000, "rejected": 0, "duplicate": 0, "late": 0, "amount": 0.0}
+{"timestamp": "2026-12-30T10:00:42", "severity": "INFO", "event": "batch_loaded", "source": "payments", "batch_id": "payments-f4c719912d50", "received": 18417, "accepted": 18417, "rejected": 0, "duplicate": 0, "late": 0, "amount": 6457321.76}
+{"timestamp": "2026-12-30T10:00:43", "severity": "INFO", "event": "batch_loaded", "source": "incidents", "batch_id": "incidents-50472415e9df", "received": 497, "accepted": 497, "rejected": 0, "duplicate": 0, "late": 0, "amount": 0.0}
+{"timestamp": "2026-12-30T10:00:52", "severity": "INFO", "event": "stream_consumed", "source": "stream", "batch_id": "stream-5359f4d1bd4a", "dead_lettered": 0, "received": 122808, "accepted": 122198, "rejected": 0, "duplicate": 610, "late": 3635, "amount": 1116881.85}
+{"timestamp": "2026-12-30T10:00:57", "severity": "INFO", "event": "stream_consumed", "source": "gps", "batch_id": "gps-4b125369191a", "dead_lettered": 54, "received": 55541, "accepted": 54616, "rejected": 388, "duplicate": 537, "late": 1891, "amount": 0.0}
+{"timestamp": "2026-12-30T10:00:57", "severity": "INFO", "event": "mart_published", "run_id": "a48620f4c7"}
+{"timestamp": "2026-12-30T10:00:58", "severity": "WARNING", "event": "alert_check", "name": "dead_letter_messages", "value": 54, "firing": true}
+{"timestamp": "2026-12-30T10:00:58", "severity": "INFO", "event": "alert_check", "name": "failed_quality_checks", "value": 0, "firing": false}
+{"timestamp": "2026-12-30T10:00:58", "severity": "INFO", "event": "alert_check", "name": "unprocessed_objects_backlog", "value": 0, "firing": false}
+{"timestamp": "2026-12-30T10:00:58", "severity": "INFO", "event": "alert_check", "name": "gps_p95_latency_sec", "value": 15.0, "firing": false}

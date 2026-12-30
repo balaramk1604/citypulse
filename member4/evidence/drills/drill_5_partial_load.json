@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "error": "Injected failure after refined write, before mart update",
+  "mart_tables_after_crash": 0,
+  "rerun": {
+    "trip_events": 9539,
+    "gps_events": 3975,
+    "payments": 1747,
+    "payment_amount": 607733.53,
+    "mart_trips": 1992,
+    "net_revenue": 599269.64,
+    "demand_bookings": 2000,
+    "window_events": 3937
+  },
+  "second_rerun": {
+    "trip_events": 9539,
+    "gps_events": 3975,
+    "payments": 1747,
+    "payment_amount": 607733.53,
+    "mart_trips": 1992,
+    "net_revenue": 599269.64,
+    "demand_bookings": 2000,
+    "window_events": 3937
+  },
+  "duplicate_rows": 0
+}

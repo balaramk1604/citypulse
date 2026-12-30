@@ -5,6 +5,6 @@ WITH hourly AS (
   FROM mart.fact_trip GROUP BY 1, 2)
 SELECT pickup_zone, COUNT(*) AS hours_observed,
   COUNT(*) FILTER (WHERE demand > supply) AS shortage_hours,
-  SUM(demand) - SUM(supply) AS unmet_requests,
+  SUM(demand) - SUM(supply) AS demand_vehicle_gap,
   ROUND(SUM(demand) * 1.0 / NULLIF(SUM(supply), 0), 3) AS demand_supply_ratio
 FROM hourly GROUP BY 1 ORDER BY demand_supply_ratio DESC;

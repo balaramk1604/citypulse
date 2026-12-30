@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "stats": {
+    "received": 3,
+    "accepted": 1,
+    "rejected": 2,
+    "duplicate": 0,
+    "late": 0,
+    "amount": 0.0
+  },
+  "quarantine_reasons": [
+    [
+      "gps",
+      "COORDINATES_OUT_OF_RANGE"
+    ],
+    [
+      "gps-dead-letter",
+      "MALFORMED_JSON"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+check_name,actual,threshold,status
+duplicate_payment_pct,0.4294620180096975,2.0,PASS
+impossible_trip_pct,0.372,2.0,PASS
+mismatch_trip_pct,6.4392382518153175,12.0,PASS
+nonbillable_payment_count,0.0,0.0,PASS
+orphan_payment_pct,0.11544677903486493,1.0,PASS
+rejected_pct,0.1738514824423445,5.0,PASS
+source_to_target_amount_delta,0.0,0.01,PASS
+source_to_target_unaccounted,0.0,0.0,PASS

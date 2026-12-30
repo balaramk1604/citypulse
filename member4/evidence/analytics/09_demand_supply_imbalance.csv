@@ -1,0 +1,7 @@
+pickup_zone,hours_observed,shortage_hours,demand_vehicle_gap,demand_supply_ratio
+SOUTH,334,230,576,1.164
+EAST,328,242,554,1.157
+WEST,334,240,567,1.156
+NORTH,331,240,552,1.156
+CENTRAL,330,228,561,1.153
+AIRPORT,333,230,557,1.152
