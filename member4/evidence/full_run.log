@@ -1,0 +1,43 @@
+1/5 Generating synthetic data
+   {'trips': 25000, 'gps_records': 55541, 'stream_events': 122808, 'payments_csv': 18417}
+2/5 Running pipeline
+  vehicles   received=    416 accepted=    416 rejected=    0 duplicate=     0 late=    0
+  drivers    received=    500 accepted=    500 rejected=    0 duplicate=     0 late=    0
+  trips      received=  25000 accepted=  25000 rejected=    0 duplicate=     0 late=    0
+  payments   received=  18417 accepted=  18417 rejected=    0 duplicate=     0 late=    0
+  incidents  received=    497 accepted=    497 rejected=    0 duplicate=     0 late=    0
+  stream     received= 122808 accepted= 122198 rejected=    0 duplicate=   610 late= 3635
+  gps        received=  55541 accepted=  54616 rejected=  388 duplicate=   537 late= 1891
+  gate rejected_pct                     0.1738514824423445 <= 5.0
+  gate orphan_payment_pct               0.11544677903486493 <= 1.0
+  gate duplicate_payment_pct            0.4294620180096975 <= 2.0
+  gate mismatch_trip_pct                6.4392382518153175 <= 12.0
+  gate impossible_trip_pct                 0.372 <= 2.0
+  gate source_to_target_amount_delta         0.0 <= 0.01
+  gate source_to_target_unaccounted          0.0 <= 0
+  gate nonbillable_payment_count             0.0 <= 0
+  Trusted marts published.
+3/5 Analytics
+  01_demand_by_zone_5min                  50 rows
+  02_wait_and_duration_by_zone             6 rows
+  03_vehicle_utilisation                  24 rows
+  04_cancellation_rate                    72 rows
+  05_driver_activity_shift                42 rows
+  06_revenue_reconciliation               89 rows
+  07_gps_freshness_late                    5 rows
+  08_incidents_by_zone                    18 rows
+  09_demand_supply_imbalance               6 rows
+  10_quality_freshness_scorecard           7 rows
+  Dashboard: /workspace/scratch/db4a54d696cb/work/citypulse/workspace/outputs/dashboard.html
+4/5 Governance and cost
+  Access tests run; partition filter scans 6.9% of the bytes
+5/5 Failure drills
+  PASS  drill_1_duplicate_replay
+  PASS  drill_2_out_of_order
+  PASS  drill_3_late_gps
+  PASS  drill_4_poison_message
+  PASS  drill_5_partial_load
+  [CRITICAL] mart_publish_blocked {'run_id': 'blocked', 'failed_checks': ['orphan_payment_pct', 'duplicate_payment_pct']}
+  PASS  drill_6_payment_mismatch
+
+DONE. Open workspace/outputs/dashboard.html

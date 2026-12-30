@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "blocked_by": "orphan_payment_pct, duplicate_payment_pct",
+  "trusted_revenue_before": 599269.64,
+  "trusted_revenue_after": 599269.64
+}

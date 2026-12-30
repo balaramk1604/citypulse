@@ -1,0 +1,6 @@
+delay_bucket,lateness,events,avg_delay_sec,max_delay_sec
+1) 0-30s,ON_TIME,51992,8.0,15
+3) 2-10m,LATE_UPDATED,1350,431.3,600
+3) 2-10m,ON_TIME,733,250.9,548
+4) 10-60m,TOO_LATE,160,2714.8,3599
+5) >1h,TOO_LATE,381,5439.6,7197

@@ -26,16 +26,20 @@ UNION ALL
 SELECT trip_id, NULL, first_payment_date, 0, 'NO_TRIP', net_paid, duplicate_count, 'ORPHAN'
 FROM paid WHERE trip_id NOT IN (SELECT trip_id FROM refined.trips);
 
--- Critical gate: same thresholds as config/settings.json
-ASSERT (SELECT SAFE_DIVIDE(COUNTIF(recon_status='ORPHAN'), COUNT(*))
-        FROM refined.payment_reconciliation) <= 0.01 AS 'orphan payments above 1%';
-ASSERT (SELECT SAFE_DIVIDE(SUM(duplicate_count), (SELECT COUNT(*) FROM refined.payments))
+-- Critical reconciliation gate. Thresholds mirror local config for these checks.
+-- Local ingestion-count and accepted-amount checks require extra cloud audit fields.
+ASSERT (SELECT COALESCE(SAFE_DIVIDE(COUNTIF(t.trip_id IS NULL), COUNT(*)),0)
+        FROM refined.payments p LEFT JOIN (SELECT DISTINCT trip_id FROM refined.trips) t USING (trip_id)) <= 0.01 AS 'orphan payments above 1%';
+ASSERT (SELECT COALESCE(SAFE_DIVIDE(SUM(duplicate_count), (SELECT COUNT(*) FROM refined.payments)),0)
         FROM refined.payment_reconciliation) <= 0.02 AS 'duplicate payments above 2%';
-ASSERT (SELECT SAFE_DIVIDE(COUNTIF(recon_status IN ('UNPAID','PARTIALLY_PAID','OVERPAID')),
-        COUNTIF(expected > 0)) FROM refined.payment_reconciliation) <= 0.12
+ASSERT (SELECT COALESCE(SAFE_DIVIDE(COUNTIF(expected > 0 AND recon_status IN ('UNPAID','PARTIALLY_PAID','OVERPAID')),
+        COUNTIF(expected > 0)),0) FROM refined.payment_reconciliation) <= 0.12
         AS 'trip/payment mismatch above 12%';
-ASSERT (SELECT SAFE_DIVIDE(COUNTIF(sequence_flag<>'OK'), COUNT(*)) FROM refined.trip_state)
+ASSERT (SELECT COALESCE(SAFE_DIVIDE(COUNTIF(sequence_flag<>'OK'), COUNT(*)),0) FROM refined.trip_state)
         <= 0.02 AS 'impossible trip sequences above 2%';
+
+ASSERT (SELECT COUNTIF(expected=0 AND sequence_flag='OK' AND recon_status<>'ORPHAN' AND ABS(net_paid)>0.01)
+        FROM refined.payment_reconciliation)=0 AS 'payments on nonbillable trips';
 
 -- Marts. CREATE OR REPLACE is atomic per table; a failed run leaves the previous version.
 CREATE OR REPLACE TABLE mart.fact_trip

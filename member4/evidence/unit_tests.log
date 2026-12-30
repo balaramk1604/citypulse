@@ -1,0 +1,11 @@
+test_critical_reconciliation_blocks_and_recovers (test_member4.Member4Tests.test_critical_reconciliation_blocks_and_recovers) ... ok
+test_analytics_role_cannot_touch_raw (test_pipeline.ContractTests.test_analytics_role_cannot_touch_raw) ... ok
+test_bad_records_get_reason_codes (test_pipeline.ContractTests.test_bad_records_get_reason_codes) ... ok
+test_identifiers_are_normalised (test_pipeline.ContractTests.test_identifiers_are_normalised) ... ok
+test_counts_balance_and_marts_publish (test_pipeline.EndToEndTest.test_counts_balance_and_marts_publish) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.691s
+
+OK
+  [CRITICAL] mart_publish_blocked {'run_id': 'member4-blocked', 'failed_checks': ['orphan_payment_pct', 'duplicate_payment_pct']}

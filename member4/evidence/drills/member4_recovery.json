@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "mode": "local synthetic DuckDB",
+  "injected": {
+    "received": 120,
+    "accepted": 120,
+    "rejected": 0,
+    "duplicate": 0,
+    "late": 0,
+    "amount": 36902.8
+  },
+  "blocked_by": "orphan_payment_pct, duplicate_payment_pct",
+  "failed_checks": [
+    [
+      "duplicate_payment_pct",
+      4.981253347616497,
+      2.0
+    ],
+    [
+      "orphan_payment_pct",
+      2.2495982860203534,
+      1.0
+    ]
+  ],
+  "before": {
+    "rows": 84,
+    "net_revenue": 599269.64,
+    "sha256": "f7922402afcda41cb8428175f4c7a3d750c23a92289d8c6d52bd38f2924c3bbd",
+    "refined_payment_count": 1747
+  },
+  "blocked": {
+    "rows": 84,
+    "net_revenue": 599269.64,
+    "sha256": "f7922402afcda41cb8428175f4c7a3d750c23a92289d8c6d52bd38f2924c3bbd",
+    "refined_payment_count": 1867
+  },
+  "recovered": {
+    "rows": 84,
+    "net_revenue": 599269.64,
+    "sha256": "f7922402afcda41cb8428175f4c7a3d750c23a92289d8c6d52bd38f2924c3bbd",
+    "refined_payment_count": 1747
+  },
+  "recovery_checks": [
+    [
+      "rejected_pct",
+      0.14161898827394778,
+      5.0
+    ],
+    [
+      "orphan_payment_pct",
+      0.11448196908986835,
+      1.0
+    ],
+    [
+      "duplicate_payment_pct",
+      0.7441327990841442,
+      2.0
+    ],
+    [
+      "mismatch_trip_pct",
+      7.552526973310619,
+      12.0
+    ],
+    [
+      "impossible_trip_pct",
+      0.4,
+      2.0
+    ],
+    [
+      "source_to_target_amount_delta",
+      0.0,
+      0.01
+    ],
+    [
+      "source_to_target_unaccounted",
+      0.0,
+      0
+    ],
+    [
+      "nonbillable_payment_count",
+      0.0,
+      0
+    ]
+  ],
+  "audit": {
+    "raw_records_retained": 120,
+    "quarantined": 120,
+    "corrections": 120
+  }
+}

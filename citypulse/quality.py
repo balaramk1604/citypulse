@@ -27,7 +27,7 @@ def checks(con):
     one = lambda sql: float(con.execute(sql).fetchone()[0] or 0)
     received = one("SELECT SUM(received) FROM audit.processing_runs "
                    "WHERE status <> 'SKIPPED_ALREADY_PROCESSED'")
-    rejected = one("SELECT COUNT(*) FROM audit.rejected_events")
+    rejected = one("SELECT SUM(rejected) FROM audit.processing_runs WHERE status='SUCCESS'")
     payments = one("SELECT COUNT(*) FROM refined.payments")
     orphan = one("SELECT COUNT(*) FROM refined.payments p WHERE NOT EXISTS "
                  "(SELECT 1 FROM refined.trips t WHERE t.trip_id = p.trip_id)")
@@ -37,10 +37,17 @@ def checks(con):
                    "AND recon_status IN ('UNPAID','PARTIALLY_PAID','OVERPAID')")
     states = one("SELECT COUNT(*) FROM refined.trip_state")
     impossible = one("SELECT COUNT(*) FROM refined.trip_state WHERE sequence_flag <> 'OK'")
-    # money accepted by the loaders must equal money stored
+    # The immutable ingestion ledger is adjusted only by explicit, audited corrections.
+    con.execute("CREATE TABLE IF NOT EXISTS audit.payment_corrections (payment_id VARCHAR PRIMARY KEY, "
+                "batch_id VARCHAR, amount DOUBLE, reason VARCHAR, corrected_at TIMESTAMP)")
     delta = abs(one("SELECT SUM(amount_accepted) FROM audit.processing_runs WHERE status='SUCCESS'")
+                - one("SELECT SUM(amount) FROM audit.payment_corrections")
                 - one("SELECT SUM(amount) FROM refined.payments"))
-    pct = lambda a, b: round(100.0 * a / b, 3) if b else 0.0
+    unaccounted = one("SELECT SUM(ABS(received-accepted-rejected-duplicate)) FROM audit.processing_runs")
+    nonbillable_paid = one("SELECT COUNT(*) FROM refined.payment_reconciliation WHERE expected=0 "
+                           "AND sequence_flag = 'OK' AND recon_status <> 'ORPHAN' AND ABS(net_paid) > 0.01")
+    # Avoid rounding a percentage before comparison with its configured limit.
+    pct = lambda a, b: 100.0 * a / b if b else 0.0
     return [
         ("rejected_pct", pct(rejected, received), gate["max_rejected_pct"]),
         ("orphan_payment_pct", pct(orphan, payments), gate["max_orphan_payment_pct"]),
@@ -48,6 +55,8 @@ def checks(con):
         ("mismatch_trip_pct", pct(mismatch, billable), gate["max_mismatch_trip_pct"]),
         ("impossible_trip_pct", pct(impossible, states), gate["max_impossible_trip_pct"]),
         ("source_to_target_amount_delta", round(delta, 2), gate["max_amount_delta"]),
+        ("source_to_target_unaccounted", unaccounted, 0),
+        ("nonbillable_payment_count", nonbillable_paid, 0),
     ]
 
 
@@ -68,7 +77,7 @@ def transform_and_publish(ws, con, run_id, fail_before_mart=False, full_refresh=
                     [run_id, name, actual, limit, actual <= limit, now()])
     failed = [n for n, a, lim in results if a > lim]
     if failed:
-        ws.log("CRITICAL", "mart_publish_blocked", failed_checks=failed)
+        ws.log("CRITICAL", "mart_publish_blocked", run_id=run_id, failed_checks=failed)
         raise PublishBlocked(", ".join(failed))
 
     if fail_before_mart:

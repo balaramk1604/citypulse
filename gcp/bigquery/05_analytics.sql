@@ -38,7 +38,7 @@ SELECT * FROM mart.revenue_daily_zone ORDER BY business_date, pickup_zone;
 -- 7 GPS freshness and late arrivals
 SELECT CASE WHEN d <= 30 THEN '0-30s' WHEN d <= 120 THEN '31s-2m' WHEN d <= 600 THEN '2-10m'
             WHEN d <= 3600 THEN '10-60m' ELSE '>1h' END AS delay_bucket,
-  COUNT(*) AS events, AVG(d) AS avg_delay_sec
+  COUNT(*) AS events, COUNTIF(d > 600) AS delayed_over_10min, AVG(d) AS avg_delay_sec
 FROM (SELECT TIMESTAMP_DIFF(publish_time, event_time, SECOND) AS d FROM refined.gps_events
       WHERE event_time IS NOT NULL)
 GROUP BY delay_bucket;
@@ -58,9 +58,15 @@ SELECT pickup_zone, COUNTIF(demand > supply) AS shortage_hours,
 FROM hourly GROUP BY pickup_zone ORDER BY demand_supply_ratio DESC;
 
 -- 10 Quality and freshness scorecard
-SELECT 'gps' AS dataset, COUNT(*) AS `rows`, MAX(processing_time) AS last_processed,
-  (SELECT COUNT(*) FROM audit.rejected_events) AS rejected_total
-FROM refined.gps_events WHERE event_time IS NOT NULL;
+SELECT stage, SUM(received) AS received, SUM(accepted) AS accepted,
+  SUM(received)-SUM(accepted) AS not_accepted,
+  MAX(IF(status='SUCCESS',finished_at,NULL)) AS last_successful_run,
+  (SELECT COUNT(*) FROM audit.rejected_events) AS rejected_total,
+  (SELECT COUNTIF(recon_status='PAID') FROM refined.payment_reconciliation) AS reconciled_trips,
+  (SELECT COUNTIF(TIMESTAMP_DIFF(publish_time,event_time,SECOND)>600) FROM refined.gps_events) AS gps_delayed_over_10min
+FROM audit.processing_runs GROUP BY stage;
+-- Cloud audit schema lacks duplicate/late/amount counters; local output 10 includes those.
+-- not_accepted is a remainder, not a rejection count.
 
 -- Extension D: geospatial - GPS points per service area, including out-of-zone
 WITH areas AS (
