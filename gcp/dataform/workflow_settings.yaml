@@ -1,0 +1,7 @@
+defaultProject: YOUR_PROJECT_ID
+defaultLocation: asia-south1
+defaultDataset: refined
+defaultAssertionDataset: audit
+dataformCoreVersion: 3.0.0
+vars:
+  salt: replace-at-compile-time

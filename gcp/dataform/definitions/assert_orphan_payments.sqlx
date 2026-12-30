@@ -1,0 +1,6 @@
+config { type: "assertion" }
+
+-- returns a row (fails) when more than 1% of payments reference unknown trips
+SELECT COUNTIF(t.trip_id IS NULL) / COUNT(*) AS orphan_ratio
+FROM ${ref("payments")} p LEFT JOIN ${ref("trips")} t USING (trip_id)
+HAVING orphan_ratio > 0.01

@@ -1,0 +1,16 @@
+config {
+  type: "incremental",
+  schema: "mart",
+  uniqueKey: ["trip_id"],
+  bigquery: { partitionBy: "booking_date", clusterBy: ["pickup_zone"] },
+  dependencies: ["assert_orphan_payments"],
+  assertions: { uniqueKey: ["trip_id"], nonNull: ["trip_id", "booking_date"] }
+}
+
+SELECT t.trip_id,
+  TO_HEX(SHA256(CONCAT("${dataform.projectConfig.vars.salt}", t.rider_id))) AS rider_key,
+  t.pickup_zone, DATE(t.booking_time) AS booking_date, s.current_status,
+  s.pickup_wait_sec, s.duration_sec
+FROM ${ref("trips")} t JOIN ${ref("trip_state")} s USING (trip_id)
+WHERE s.sequence_flag = "OK"
+${when(incremental(), `AND s.last_event_time > (SELECT TIMESTAMP_SUB(MAX(last_event_time), INTERVAL 2 DAY) FROM ${ref("trip_state")})`)}
