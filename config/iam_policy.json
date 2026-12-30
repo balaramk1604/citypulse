@@ -1,0 +1,5 @@
+{
+  "sa-ingestion": {"read": [], "write": ["raw", "audit"]},
+  "sa-processing": {"read": ["raw", "refined", "audit", "mart"], "write": ["refined", "audit", "mart"]},
+  "sa-analytics": {"read": ["mart"], "write": []}
+}

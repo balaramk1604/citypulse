@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trip status event v1.0",
+  "type": "object",
+  "required": ["event_id", "event_type", "event_time", "publish_time", "schema_version", "payload"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_type": {"const": "TRIP_STATUS"},
+    "event_time": {"type": "string", "format": "date-time"},
+    "publish_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"enum": ["1.0"]},
+    "payload": {
+      "type": "object",
+      "required": ["trip_id", "status", "source_sequence"],
+      "properties": {
+        "trip_id": {"type": "string", "pattern": "^(T|trp-)[0-9]+$"},
+        "status": {"enum": ["BOOKED", "DRIVER_ASSIGNED", "ARRIVED", "STARTED", "COMPLETED", "CANCELLED"]},
+        "source_sequence": {"type": "integer"},
+        "vehicle_id": {"type": "string"},
+        "driver_id": {"type": "string"}
+      }
+    }
+  }
+}

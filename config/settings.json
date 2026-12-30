@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "trips": 25000,
+  "gps_events": 55000,
+  "start_date": "2026-12-01",
+  "days": 14,
+  "zones": ["CENTRAL", "NORTH", "SOUTH", "EAST", "WEST", "AIRPORT"],
+  "bbox": {"lat_min": 12.80, "lat_max": 13.20, "lon_min": 77.45, "lon_max": 77.80},
+  "max_speed_kmph": 150,
+  "window_minutes": 5,
+  "watermark_delay_seconds": 120,
+  "allowed_lateness_seconds": 600,
+  "max_delivery_attempts": 5,
+  "fare_tolerance": 0.01,
+  "gate": {
+    "max_rejected_pct": 5.0,
+    "max_orphan_payment_pct": 1.0,
+    "max_duplicate_payment_pct": 2.0,
+    "max_mismatch_trip_pct": 12.0,
+    "max_impossible_trip_pct": 2.0,
+    "max_amount_delta": 0.01
+  }
+}

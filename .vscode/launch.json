@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "Run everything", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_all.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Quick run", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/run_all.py", "args": ["--small"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "Failure drills only", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/failure_drills.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ]
+}

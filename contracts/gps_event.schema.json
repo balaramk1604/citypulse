@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GPS event v1.0",
+  "type": "object",
+  "required": ["event_id", "trip_id", "vehicle_id", "event_time", "publish_time", "latitude", "longitude", "speed_kmph", "heading", "device_id", "schema_version"],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "trip_id": {"type": "string", "pattern": "^(T|trp-)[0-9]+$"},
+    "vehicle_id": {"type": "string", "pattern": "^(V|veh-)[0-9]+$"},
+    "event_time": {"type": "string", "format": "date-time"},
+    "publish_time": {"type": "string", "format": "date-time"},
+    "latitude": {"type": "number", "minimum": 12.8, "maximum": 13.2},
+    "longitude": {"type": "number", "minimum": 77.45, "maximum": 77.8},
+    "speed_kmph": {"type": "number", "minimum": 0, "maximum": 150},
+    "heading": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+    "device_id": {"type": "string"},
+    "schema_version": {"enum": ["1.0"]}
+  }
+}
